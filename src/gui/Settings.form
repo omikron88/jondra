@@ -79,7 +79,11 @@
                               <Component id="jBT100" min="-2" max="-2" attributes="0"/>
                               <Component id="jPrinter" min="-2" max="-2" attributes="0"/>
                               <Component id="lPrnFile" min="-2" max="-2" attributes="0"/>
-                              <Component id="jSdCard" min="-2" max="-2" attributes="0"/>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="jSdCard" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                                  <Component id="jSdRtc" min="-2" max="-2" attributes="0"/>
+                              </Group>
                               <Component id="lSdDir" min="-2" max="-2" attributes="0"/>
                               <Component id="jScaleNx" min="-2" max="-2" attributes="0"/>
                               <Component id="jCheckScanlines" min="-2" max="-2" attributes="0"/>
@@ -139,7 +143,10 @@
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="jScaleNx" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
-                  <Component id="jSdCard" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="jSdCard" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="jSdRtc" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="lSdDir" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
@@ -329,6 +336,16 @@
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jSdCardActionPerformed"/>
+          </Events>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="jSdRtc">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="RTC"/>
+            <Property name="toolTipText" type="java.lang.String" value="Real-time clock DS1307 fitted in the OndraSD module"/>
+            <Property name="enabled" type="boolean" value="false"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jSdRtcActionPerformed"/>
           </Events>
         </Component>
         <Component class="javax.swing.JLabel" name="lSdDir">

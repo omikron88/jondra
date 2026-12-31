@@ -12,6 +12,18 @@ I've created a user manual which is the same look as the Ondra's SSM manuals. Se
 
 ### Changelog
 
+v2.0 - boot from the OndraSD card on start (_BOOT.BIN in the card root, Space skips it)
+     - "Load from network" waits for a quiet line, so the loader is not caught mid-transfer
+     - faster text output in BASIC (scrolling, character drawing, keyboard test)
+     - fixed SAVE/LOAD hanging with a beeping speaker (SP210 control jumped into the serial input routine)
+     - fixed the default extension (.BAS/.BIN) for LOAD/SAVE without one (LOAD "" searched for .INN)
+     - fixed KOI8-CS2 -> CP852 table for printing
+     - source rewritten into a structured project, minor space savings
+
+v1.6 - TURBO 4 MHz support (tape and serial timing constants switched by CPU speed)
+     - LEDs no longer stay lit after start
+     - Space or joystick FIRE confirms the main menu item
+
 v1.5 - fixed interrupt initial mode (the older Ondra+ doesn't start on some hardware at all)
      - version info added to main screen
      - minor non-visible improvements to save some bytes
