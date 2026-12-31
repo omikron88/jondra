@@ -165,7 +165,7 @@ public class OndraSD {
             }
             sb.append("<br>").append(baud).append(" Bd").append(broadcast ? ", broadcasting loader" : "");
         }
-        sb.append("<br>RTC: ").append(rtcText());
+        sb.append("<br>RTC: ").append(utils.Config.bSdNoRtc ? "<i>not fitted</i>" : rtcText());
         return sb.append("</html>").toString();
     }
 
@@ -472,7 +472,8 @@ public class OndraSD {
             case 'P':
             case 'Z':
                 cmd = -1;
-                send('+', t + (long) (5 * 2 * delay7C * CYCLE_T));  // '+' = hodiny pritomny
+                // L0155: '+' = hodiny pritomne (22h.5 z testu I2C pri startu), jinak '*'
+                send(utils.Config.bSdNoRtc ? '*' : '+', t + (long) (5 * 2 * delay7C * CYCLE_T));
                 break;
             case 'T':
                 cmd = -1;
@@ -603,6 +604,12 @@ public class OndraSD {
 
     /** T (L01CA): registry 0-6 obvodu DS1307 tak, jak je obvod prave ukazuje */
     private void sendRtc(long t) {
+        if (utils.Config.bSdNoRtc) {          // L01E8: chyba I2C (obvod chybi) -> 7x 00h
+            for (int i = 0; i < 7; i++) {
+                send(0x00, t + 1000);
+            }
+            return;
+        }
         for (int v : rtcNow()) {
             send(v, t + 1000);
         }

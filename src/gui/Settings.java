@@ -74,6 +74,7 @@ public class Settings extends javax.swing.JDialog {
         jCheckScanlines.setSelected(cf.getScanlines());
         jScaleNx.setSelected(cf.getScaleNx());
         jSdCard.setSelected(utils.Config.bSdEnabled);
+        jSdRtc.setSelected(!utils.Config.bSdNoRtc);
         tSdDir.setText(utils.Config.strSdDir);
         setSdControls(utils.Config.bSdEnabled);
         jPrinter.setSelected(utils.Config.bPrinter);
@@ -87,6 +88,7 @@ public class Settings extends javax.swing.JDialog {
     }
     
     private void setSdControls(boolean b) {
+        jSdRtc.setEnabled(b);
         lSdDir.setEnabled(b);
         tSdDir.setEnabled(b);
         bSdDir.setEnabled(b);
@@ -152,6 +154,7 @@ public class Settings extends javax.swing.JDialog {
         jCheckScanlines = new javax.swing.JCheckBox();
         jScaleNx = new javax.swing.JCheckBox();
         jSdCard = new javax.swing.JCheckBox();
+        jSdRtc = new javax.swing.JCheckBox();
         lSdDir = new javax.swing.JLabel();
         tSdDir = new javax.swing.JTextField();
         bSdDir = new javax.swing.JButton();
@@ -300,6 +303,15 @@ public class Settings extends javax.swing.JDialog {
             }
         });
 
+        jSdRtc.setText("RTC");
+        jSdRtc.setToolTipText("Real-time clock DS1307 fitted in the OndraSD module");
+        jSdRtc.setEnabled(false);
+        jSdRtc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jSdRtcActionPerformed(evt);
+            }
+        });
+
         lSdDir.setText("SD card directory");
         lSdDir.setEnabled(false);
 
@@ -384,7 +396,10 @@ public class Settings extends javax.swing.JDialog {
                             .addComponent(jBT100)
                             .addComponent(jPrinter)
                             .addComponent(lPrnFile)
-                            .addComponent(jSdCard)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jSdCard)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jSdRtc))
                             .addComponent(lSdDir)
                             .addComponent(jScaleNx)
                             .addComponent(jCheckScanlines)
@@ -437,7 +452,9 @@ public class Settings extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScaleNx)
                 .addGap(27, 27, 27)
-                .addComponent(jSdCard)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jSdCard)
+                    .addComponent(jSdRtc))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lSdDir)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -593,6 +610,11 @@ public class Settings extends javax.swing.JDialog {
         ResetNeeded = true;
     }//GEN-LAST:event_jSdCardActionPerformed
 
+    private void jSdRtcActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSdRtcActionPerformed
+        utils.Config.bSdNoRtc = !jSdRtc.isSelected();   // modul ho cte zive, reset neni treba
+        utils.Config.SaveConfig();
+    }//GEN-LAST:event_jSdRtcActionPerformed
+
     private void tSdDirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tSdDirActionPerformed
         storeSdDir(tSdDir.getText().trim());
     }//GEN-LAST:event_tSdDirActionPerformed
@@ -689,6 +711,7 @@ public class Settings extends javax.swing.JDialog {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JCheckBox jScaleNx;
     private javax.swing.JCheckBox jSdCard;
+    private javax.swing.JCheckBox jSdRtc;
     private javax.swing.JCheckBox jSound;
     private javax.swing.JLabel lPrnFile;
     private javax.swing.JLabel lRomA;

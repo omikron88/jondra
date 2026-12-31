@@ -67,6 +67,8 @@ public class Config {
     public static String strSdDir = "";
     //hodiny DS1307 v modulu: "cas PC v ms,R0,...,R6" (registry hex), prazdne = podle PC
     public static String strSdRtc = "";
+    //modul bez obvodu hodin (P -> '*', T -> 7x 00h)
+    public static boolean bSdNoRtc = false;
 
     //tiskarna na Centronics portu: zapnuta a soubor, kam se tiskne
     public static boolean bPrinter = false;
@@ -130,6 +132,7 @@ public class Config {
         prop.setProperty("SDENABLED", String.valueOf(bSdEnabled));
         prop.setProperty("SDDIR", strSdDir);
         prop.setProperty("SDRTC", strSdRtc);
+        prop.setProperty("SDNORTC", String.valueOf(bSdNoRtc));
         prop.setProperty("PRINTER", String.valueOf(bPrinter));
         prop.setProperty("PRINTERFILE", strPrinterFile);
         prop.setProperty("BT100", String.valueOf(bBT100));
@@ -240,6 +243,7 @@ public class Config {
         bSdEnabled = parseBooleanSafe(prop.getProperty("SDENABLED"), false);
         strSdDir = nullToEmpty(prop.getProperty("SDDIR"));
         strSdRtc = nullToEmpty(prop.getProperty("SDRTC"));
+        bSdNoRtc = parseBooleanSafe(prop.getProperty("SDNORTC"), false);
         bPrinter = parseBooleanSafe(prop.getProperty("PRINTER"), false);
         strPrinterFile = nullToEmpty(prop.getProperty("PRINTERFILE"));
         bBT100 = parseBooleanSafe(prop.getProperty("BT100"), false);
